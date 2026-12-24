@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fafafa">
+    <title>التقارير | ISP Assets Manager</title>
+    <script>try{var t=localStorage.getItem("isp:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="preload" href="fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/alexandria-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css?v=5">
+    <script type="module" src="js/app.js?v=5"></script>
+</head>
+<body data-page="reports" data-title="التقارير" data-crumb="النظام">
+    <main class="content" id="page-content">
+        <section class="page-head">
+            <p class="page-lead">استخرج تقريراً بالأصول حسب المصدر والنوع والفترة، ثم اطبعه أو صدّره إلى Excel.</p>
+            <div class="head-actions" id="exportActions"></div>
+        </section>
+
+        <section class="card filters">
+            <div class="field"><label for="dataSource">مصدر البيانات</label>
+                <select id="dataSource" class="select">
+                    <option value="all">جميع الأصول (الشبكة + الزبائن)</option>
+                    <option value="network">قطع الشبكة</option>
+                    <option value="customer">قطع الزبائن</option>
+                </select></div>
+            <div class="field"><label for="typeFilter">نوع القطعة</label>
+                <select id="typeFilter" class="select"><option value="">كل الأنواع المتاحة</option></select></div>
+            <div class="field"><label for="dateFrom">من تاريخ</label><input type="date" id="dateFrom"></div>
+            <div class="field"><label for="dateTo">إلى تاريخ</label><input type="date" id="dateTo"></div>
+        </section>
+
+        <section class="stats stats-3">
+            <div class="stat"><div class="stat-top"><span>عدد الأصول في التقرير</span><span data-icon="report"></span></div><strong id="summaryCount">0</strong></div>
+            <div class="stat"><div class="stat-top"><span>عناوين IP</span><span data-icon="link"></span></div><strong id="summaryIps">0</strong></div>
+            <div class="stat"><div class="stat-top"><span>أنواع القطع</span><span data-icon="tag"></span></div><strong id="summaryTypes">0</strong></div>
+        </section>
+
+        <section class="card">
+            <div class="table-wrap">
+                <table class="report-table">
+                    <thead id="reportsHead"></thead>
+                    <tbody id="reportsBody"><tr><td colspan="7" class="state-cell"><span class="spinner"></span>جاري تجميع التقرير...</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

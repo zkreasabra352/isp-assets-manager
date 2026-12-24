@@ -1,0 +1,48 @@
+/* صفحة تسجيل الدخول — تعتمد على متغيرات main.css */
+.login-page { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); background: var(--bg); }
+
+.login-art {
+    position: relative; overflow: hidden; display: flex; align-items: flex-end; color: #fff;
+    background:
+        radial-gradient(600px 420px at 85% 0%, rgba(91, 134, 255, .45), transparent 65%),
+        radial-gradient(500px 400px at 0% 100%, rgba(124, 77, 255, .35), transparent 65%),
+        #07070c;
+}
+.login-art::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at 60% 35%, #000 20%, transparent 72%);
+    mask-image: radial-gradient(ellipse at 60% 35%, #000 20%, transparent 72%);
+}
+.login-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.login-art .links path { fill: none; stroke: rgba(255, 255, 255, .22); stroke-width: 1.2; stroke-dasharray: 3 7; }
+.login-art .nodes circle { fill: #0d0d16; stroke: #8fb0ff; stroke-width: 2; }
+.login-art .nodes .hub { fill: #fff; stroke: rgba(255, 255, 255, .3); stroke-width: 10; }
+.login-art-copy { position: relative; z-index: 1; padding: 56px; max-width: 620px; }
+.login-art-copy h2 { font-size: 32px; font-weight: 600; line-height: 1.35; letter-spacing: -.02em; margin-bottom: 10px; }
+.login-art-copy p { color: rgba(255, 255, 255, .7); font-size: 15px; }
+
+.login-panel { display: grid; place-items: center; padding: 32px; }
+.login-card { width: 100%; max-width: 380px; display: grid; gap: 20px; }
+.login-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 18px; }
+.login-brand > div { display: flex; flex-direction: column; line-height: 1.3; }
+.login-brand strong { font-size: 16px; font-weight: 700; }
+.login-brand span:not(.brand-mark) { color: var(--muted); font-size: 12.5px; }
+.login-card h1 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+.login-sub { color: var(--muted); margin-top: -12px; }
+.login-card .field input { height: 46px; font-size: 14.5px; }
+
+/* زر العين على يمين الحقل دائماً، والنص يبدأ من اليسار فلا يتداخلان */
+.input-affix { position: relative; }
+.input-affix input { padding-left: 14px; padding-right: 50px; }
+.input-affix .icon-btn { position: absolute; top: 5px; right: 5px; width: 36px; height: 36px; }
+
+.login-message { min-height: 22px; color: var(--danger); font-size: 13px; font-weight: 500; }
+
+@media (max-width: 860px) {
+    .login-page { grid-template-columns: 1fr; }
+    .login-art { display: none; }
+}

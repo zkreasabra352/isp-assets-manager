@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fafafa">
+    <title>سجل الحركات | ISP Assets Manager</title>
+    <script>try{var t=localStorage.getItem("isp:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="preload" href="fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/alexandria-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css?v=5">
+    <script type="module" src="js/app.js?v=5"></script>
+</head>
+<body data-page="logs" data-title="سجل الحركات" data-crumb="النظام">
+    <main class="content" id="page-content">
+        <section class="page-head">
+            <p class="page-lead">يسجّل النظام كل عملية إضافة أو تعديل أو حذف مع اسم المستخدم المسؤول.</p>
+        </section>
+
+        <section class="card">
+            <div class="toolbar">
+                <div class="toolbar-title"><h3>سجل الحركات</h3><span class="count" id="resultsCount">0</span></div>
+                <div class="toolbar-actions">
+                    <label class="search">
+                        <span data-icon="search" data-size="16"></span>
+                        <input type="search" id="searchInput" placeholder="ابحث باسم القطعة أو الزبون أو البريد..." autocomplete="off">
+                    </label>
+                    <select id="actionFilter" class="select" aria-label="نوع العملية">
+                        <option value="">كل العمليات</option>
+                        <option value="إضافة">إضافة</option>
+                        <option value="تعديل">تعديل</option>
+                        <option value="حذف">حذف</option>
+                    </select>
+                    <select id="sectionFilter" class="select" aria-label="القسم">
+                        <option value="">كل الأقسام</option>
+                        <option value="قطع الشبكة">قطع الشبكة</option>
+                        <option value="قطع الزبائن">قطع الزبائن</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>الوقت والتاريخ</th><th>الحركة</th><th>القسم</th><th>التفاصيل</th><th>المستخدم</th></tr></thead>
+                    <tbody id="logsTableBody"><tr><td colspan="5" class="state-cell"><span class="spinner"></span>جاري تحميل السجل...</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

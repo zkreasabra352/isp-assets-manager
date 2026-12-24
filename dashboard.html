@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fafafa">
+    <title>لوحة التحكم | ISP Assets Manager</title>
+    <script>try{var t=localStorage.getItem("isp:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="preload" href="fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/alexandria-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css?v=5">
+    <script type="module" src="js/app.js?v=5"></script>
+</head>
+<body data-page="dashboard" data-title="لوحة التحكم" data-crumb="الرئيسية">
+    <main class="content" id="page-content">
+
+        <section class="page-head">
+            <div>
+                <p class="eyebrow" id="greeting"></p>
+                <p class="page-lead">نظرة عامة على قطع الشبكة وقطع الزبائن وآخر الحركات.</p>
+            </div>
+            <div class="head-actions">
+                <a class="btn btn-ghost" href="reports.html"><span data-icon="report" data-size="16"></span><span>التقارير</span></a>
+                <a class="btn btn-primary" href="parts.html#add"><span data-icon="plus" data-size="16"></span><span>إضافة قطعة</span></a>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat"><div class="stat-top"><span>قطع الشبكة</span><span data-icon="router"></span></div><strong id="totalParts">—</strong></div>
+            <div class="stat"><div class="stat-top"><span>قطع الزبائن</span><span data-icon="users"></span></div><strong id="totalCustomerParts">—</strong></div>
+            <div class="stat"><div class="stat-top"><span>عناوين IP</span><span data-icon="link"></span></div><strong id="totalIps">—</strong></div>
+            <div class="stat"><div class="stat-top"><span>أنواع القطع</span><span data-icon="tag"></span></div><strong id="totalTypes">—</strong></div>
+        </section>
+
+        <section class="dash-grid">
+            <div class="card">
+                <div class="card-head"><h3>أحدث القطع المضافة</h3><a href="parts.html">عرض الكل</a></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>الاسم</th><th>المصدر</th><th>النوع</th><th>IP</th><th>التاريخ</th></tr></thead>
+                        <tbody id="recentBody"><tr class="skeleton-row"><td><span class="skeleton" style="width:60%"></span></td><td><span class="skeleton" style="width:50%"></span></td><td><span class="skeleton" style="width:70%"></span></td><td><span class="skeleton" style="width:60%"></span></td><td><span class="skeleton" style="width:50%"></span></td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dash-side">
+                <div class="card">
+                    <div class="card-head"><h3>آخر الحركات</h3><a href="logs.html">السجل</a></div>
+                    <ul class="activity" id="activity"><li class="state-cell">جاري التحميل...</li></ul>
+                </div>
+                <div class="card">
+                    <div class="card-head"><h3>توزيع الأنواع</h3></div>
+                    <ul class="bars" id="typeBars"></ul>
+                </div>
+                <div class="card status-card" id="systemStatus">
+                    <span class="status-icon" data-icon="check" data-size="20"></span>
+                    <div>
+                        <strong id="statusTitle">النظام يعمل بشكل طبيعي</strong>
+                        <span id="statusText">الاتصال بقاعدة البيانات نشط</span>
+                        <small id="statusUser">—</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

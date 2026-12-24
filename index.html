@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fafafa">
+    <title>تسجيل الدخول | ISP Assets Manager</title>
+    <script>try{var t=localStorage.getItem("isp:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="preload" href="fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/alexandria-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css?v=5">
+    <link rel="stylesheet" href="css/login.css?v=5">
+    <script type="module" src="js/app.js?v=5"></script>
+</head>
+<body data-page="login">
+    <main class="login-page">
+        <aside class="login-art" aria-hidden="true">
+            <svg viewBox="0 0 520 640" preserveAspectRatio="xMidYMid slice">
+                <g class="links" stroke-linecap="round">
+                    <path d="M260 120 L120 250"/><path d="M260 120 L400 240"/><path d="M260 120 L260 300"/>
+                    <path d="M120 250 L80 420"/><path d="M120 250 L220 430"/><path d="M400 240 L330 430"/>
+                    <path d="M400 240 L460 400"/><path d="M260 300 L220 430"/><path d="M260 300 L330 430"/>
+                    <path d="M220 430 L160 560"/><path d="M330 430 L400 560"/><path d="M80 420 L160 560"/>
+                </g>
+                <g class="nodes">
+                    <circle class="hub" cx="260" cy="120" r="14"/>
+                    <circle cx="120" cy="250" r="9"/><circle cx="400" cy="240" r="9"/><circle cx="260" cy="300" r="9"/>
+                    <circle cx="80" cy="420" r="6"/><circle cx="220" cy="430" r="6"/><circle cx="330" cy="430" r="6"/>
+                    <circle cx="460" cy="400" r="6"/><circle cx="160" cy="560" r="5"/><circle cx="400" cy="560" r="5"/>
+                </g>
+            </svg>
+            <div class="login-art-copy">
+                <h2>أصول شبكتك في مكان واحد</h2>
+                <p>قطع الشبكة وقطع الزبائن والتقارير وسجل الحركات، محدّثة لحظياً.</p>
+            </div>
+        </aside>
+
+        <section class="login-panel">
+            <form id="loginForm" class="login-card" novalidate>
+                <div class="login-brand">
+                    <span class="brand-mark" id="loginMark"></span>
+                    <div><strong>ISP Assets Manager</strong><span>نظام إدارة أصول الشبكة</span></div>
+                </div>
+
+                <h1>تسجيل الدخول</h1>
+                <p class="login-sub">أدخل بياناتك للوصول إلى لوحة التحكم.</p>
+
+                <div class="field">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" dir="ltr" placeholder="name@example.com" autocomplete="email" required autofocus>
+                </div>
+
+                <div class="field">
+                    <label for="password">كلمة المرور</label>
+                    <div class="input-affix">
+                        <input type="password" id="password" dir="ltr" placeholder="••••••••" autocomplete="current-password" required>
+                        <button type="button" id="togglePassword" class="icon-btn" aria-label="إظهار كلمة المرور"></button>
+                    </div>
+                </div>
+
+                <p id="loginMessage" class="login-message" role="alert"></p>
+
+                <button type="submit" class="btn btn-primary btn-block"><span>تسجيل الدخول</span></button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
